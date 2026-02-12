@@ -1,19 +1,4 @@
-import Parser from "tree-sitter";
-import TypeScript from "tree-sitter-typescript";
-
-export async function analyzeComponent({
-  code,
-}: {
-  code: string;
-}): Promise<string> {
-  const parser = new Parser();
-  parser.setLanguage(TypeScript.tsx);
-
-  const tree = parser.parse(code);
-  const analysis = analyzeTailwindUsage(tree);
-
-  return JSON.stringify(analysis, null, 2);
-}
+// Simplified version without tree-sitter due to compilation issues
 
 interface TailwindAnalysis {
   totalClasses: number;
@@ -22,16 +7,33 @@ interface TailwindAnalysis {
   recommendations: string[];
 }
 
-function analyzeTailwindUsage(tree: Parser.Tree): TailwindAnalysis {
-  // TODO: Implement actual analysis logic
-  return {
-    totalClasses: 0,
-    uniqueClasses: [],
-    complexityScore: 0,
+export async function analyzeComponent({
+  code,
+}: {
+  code: string;
+}): Promise<string> {
+  // Basic regex-based analysis as placeholder
+  const classRegex = /className\s*=\s*["']([^"']+)["']/g;
+  const matches: string[] = [];
+  let match: RegExpExecArray | null;
+  
+  while ((match = classRegex.exec(code)) !== null) {
+    matches.push(match[1]);
+  }
+  
+  const allClasses = matches.flatMap(m => m.split(/\s+/).filter(c => c.length > 0));
+  const uniqueClasses = Array.from(new Set(allClasses));
+  
+  const analysis: TailwindAnalysis = {
+    totalClasses: allClasses.length,
+    uniqueClasses: uniqueClasses,
+    complexityScore: Math.min(allClasses.length / 10, 5),
     recommendations: [
-      "Implement detailed analysis of Tailwind classes",
-      "Add complexity scoring based on class combinations",
-      "Provide specific recommendations for NativeWind migration",
+      "This is a placeholder analysis using regex",
+      "Full analysis requires tree-sitter parsing",
+      "Consider grouping related classes for better readability",
     ],
   };
+  
+  return JSON.stringify(analysis, null, 2);
 }

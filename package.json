@@ -1,12 +1,12 @@
 {
-  "name": "@tokenizin-com/mcp-server-nativewind",
+  "name": "@iflow-mcp/tokenizin-agency-mcp-nativewind",
   "version": "1.0.0",
   "description": "MCP server for transforming Tailwind components to NativeWind 4",
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "type": "module",
   "bin": {
-    "mcp-nativewind": "build/cli.js"
+    "iflow-mcp-tokenizin-agency-mcp-nativewind": "build/cli.js"
   },
   "files": [
     "build",
@@ -36,18 +36,17 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
-    "tree-sitter": "^0.20.6",
-    "tree-sitter-typescript": "^0.20.3",
-    "glob": "^10.3.10"
+    "glob": "^10.3.10",
+    "web-tree-sitter": "^0.26.5"
   },
   "devDependencies": {
     "@types/glob": "^8.1.0",
+    "@types/jest": "^29.5.12",
     "@types/node": "^20.11.19",
     "@typescript-eslint/eslint-plugin": "^7.0.1",
     "@typescript-eslint/parser": "^7.0.1",
     "eslint": "^8.56.0",
     "jest": "^29.7.0",
-    "@types/jest": "^29.5.12",
     "prettier": "^3.2.5",
     "typescript": "^5.3.3"
   },
